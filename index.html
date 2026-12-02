@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e96e9b">
+  <title>A Letter for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="preloadScreen" class="preload-screen" aria-live="polite" aria-label="Loading website assets">
+    <div class="preload-content">
+      <div class="preload-flower" aria-hidden="true">✿</div>
+      <h1>Just a moment...</h1>
+      <p id="preloadStatus">Preparing something for you.</p>
+      <div class="preload-track"><span id="preloadProgress"></span></div>
+      <p id="preloadPercent" class="preload-percent">0%</p>
+      <button id="preloadRetry" class="dark-button preload-retry" type="button" hidden>Try loading again</button>
+    </div>
+  </section>
+  <div class="floral-decorations" id="floralDecorations" aria-hidden="true">
+    <div class="side-bloom bloom-left bloom-one"><span class="bloom-flower">✿</span><span class="bloom-leaves">❧</span></div>
+    <div class="side-bloom bloom-right bloom-two"><span class="bloom-flower">✿</span><span class="bloom-leaves">❧</span></div>
+    <div class="side-bloom bloom-left bloom-three"><span class="bloom-flower">✿</span><span class="bloom-leaves">❧</span></div>
+    <div class="side-bloom bloom-right bloom-four"><span class="bloom-flower">✿</span><span class="bloom-leaves">❧</span></div>
+    <div class="petal-layer" id="petalLayer"></div>
+  </div>
+  <main class="app">
+    <section id="choiceScreen" class="screen active">
+      <div class="screen-content">
+        <img src="assets/catflower.png" alt="A kitten holding a bouquet of flowers" class="landing-cat">
+        <h1>Before we begin...</h1>
+        <p class="subtitle">What would you like me to call you?</p>
+
+        <div class="glass-panel choice-panel">
+          <button class="glass-button preset-button" id="francesButton">
+            <span>Frances</span><span class="arrow">↗</span>
+          </button>
+          <div class="divider"><span>OR</span></div>
+          <input id="nicknameInput" type="text" maxlength="30" placeholder="Type a nickname..." autocomplete="off">
+          <button class="dark-button" id="confirmButton">Confirm nickname <span>→</span></button>
+          <p id="inputError" class="error" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="envelopeScreen" class="screen">
+      <div class="screen-content">
+        <h1 id="envelopeGreeting">Hiii!</h1>
+        <p class="subtitle">I have something I'd like you to read.</p>
+        <p class="volume-hint">Turn up your volume before tapping.</p>
+        <div class="glass-panel envelope-panel">
+          <button class="envelope-button" id="openEnvelopeButton" aria-label="Open the letter">
+            <div class="envelope">
+              <div class="envelope-back"></div>
+              <div class="envelope-paper"></div>
+              <div class="envelope-flap"></div>
+              <div class="envelope-front"></div>
+              <div class="envelope-seal">♡</div>
+            </div>
+            <span class="tap-hint">TAP TO OPEN</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="letterScreen" class="screen letter-screen">
+      <div class="screen-content letter-content">
+        <article class="letter-card" id="letterCard">
+          <div class="letter-inner">
+            <div class="letter-heart">♡</div>
+            <h2 id="letterGreeting">Hiii!</h2>
+            <div id="letterText" class="letter-text"><span id="typingCursor" class="typing-cursor"></span></div>
+            <div id="letterSignoff" class="letter-signoff">With warmth, Allen Kalbo 😅</div>
+          </div>
+        </article>
+        <div class="letter-actions">
+          <button class="dark-button" id="replayButton">Read again ↻</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <audio id="backgroundMusic" src="assets/music.mp3" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
