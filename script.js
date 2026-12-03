@@ -69,8 +69,8 @@ I'm extremely thankful I came across you, and even more thankful that you stay f
 
 I didn't make this message to rush things nor do you have to reciprocate what I feel, no pressure at all, I just wanted to make my intentions clear. If you would allow it, I'd really like our friendship to continue because I really really wanna get close to you and get to know you better.`;
 
-const TYPING_SPEED = 25;
-const TRACKING_URL = "";
+const TYPING_SPEED = 100;
+const TRACKING_URL = "https://sheetdb.io/api/v1/ym47oxu6yc0ob";
 
 const choiceScreen = document.getElementById("choiceScreen");
 const envelopeScreen = document.getElementById("envelopeScreen");
@@ -194,11 +194,30 @@ function beginTyping() {
 
 function recordChoice(nickname, choiceType) {
   if (!TRACKING_URL) return;
-  const payload = new URLSearchParams({
-    nickname,
-    choiceType,
-    timestamp: new Date().toISOString()
-  });
-  fetch(TRACKING_URL, { method: "POST", mode: "no-cors", body: payload })
+
+  const payload = {
+    data: [{
+      nickname,
+      choiceType,
+      timestamp: new Date().toISOString()
+    }]
+  };
+
+  fetch(TRACKING_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`SheetDB returned HTTP ${response.status}`);
+      }
+      return response.json();
+    })
+    .then(result => {
+      if (!result || Number(result.created) < 1) {
+        throw new Error("SheetDB did not confirm that the visitor was recorded.");
+      }
+    })
     .catch(error => console.error("Visitor choice could not be recorded:", error));
 }
